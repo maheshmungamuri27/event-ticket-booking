@@ -1,6 +1,22 @@
 import type { Db } from '../db/database.js';
 import type { EventRecord } from './types.js';
 
+/** Filters understood by {@link EventRepository.search}. All are optional and combined with AND. */
+export interface EventCriteria {
+  /** Matches the name, venue or code. */
+  text?: string;
+  name?: string;
+  venue?: string;
+  category?: string;
+  startsFrom?: string;
+  startsTo?: string;
+  minPriceCents?: number;
+  maxPriceCents?: number;
+}
+
+/** Escapes LIKE wildcards so user text is matched literally. */
+const contains = (text: string): string => `%${text.replace(/[\\%_]/g, '\\$&')}%`;
+
 interface EventRow {
   id: string;
   code: string;
@@ -63,6 +79,51 @@ export class EventRepository {
     const rows = this.db
       .prepare('SELECT * FROM events WHERE starts_at >= ? ORDER BY starts_at ASC, code ASC')
       .all(nowIso) as EventRow[];
+    return rows.map(toRecord);
+  }
+
+  /** Events matching every supplied criterion, soonest first. */
+  search(criteria: EventCriteria): EventRecord[] {
+    const where: string[] = [];
+    const params: Record<string, string | number> = {};
+
+    if (criteria.text !== undefined) {
+      where.push(`(name LIKE @text ESCAPE '\\' OR venue LIKE @text ESCAPE '\\' OR code LIKE @text ESCAPE '\\')`);
+      params.text = contains(criteria.text);
+    }
+    if (criteria.name !== undefined) {
+      where.push(`name LIKE @name ESCAPE '\\'`);
+      params.name = contains(criteria.name);
+    }
+    if (criteria.venue !== undefined) {
+      where.push(`venue LIKE @venue ESCAPE '\\'`);
+      params.venue = contains(criteria.venue);
+    }
+    if (criteria.category !== undefined) {
+      where.push('category = @category');
+      params.category = criteria.category;
+    }
+    if (criteria.startsFrom !== undefined) {
+      where.push('starts_at >= @startsFrom');
+      params.startsFrom = criteria.startsFrom;
+    }
+    if (criteria.startsTo !== undefined) {
+      where.push('starts_at <= @startsTo');
+      params.startsTo = criteria.startsTo;
+    }
+    if (criteria.minPriceCents !== undefined) {
+      where.push('price_cents >= @minPriceCents');
+      params.minPriceCents = criteria.minPriceCents;
+    }
+    if (criteria.maxPriceCents !== undefined) {
+      where.push('price_cents <= @maxPriceCents');
+      params.maxPriceCents = criteria.maxPriceCents;
+    }
+
+    const clause = where.length > 0 ? `WHERE ${where.join(' AND ')}` : '';
+    const rows = this.db
+      .prepare(`SELECT * FROM events ${clause} ORDER BY starts_at ASC, code ASC`)
+      .all(params) as EventRow[];
     return rows.map(toRecord);
   }
 

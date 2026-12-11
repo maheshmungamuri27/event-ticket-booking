@@ -49,3 +49,64 @@ export const addSeatsSchema = z.object({
 export type CreateEventInput = z.input<typeof createEventSchema>;
 export type UpdateEventInput = z.input<typeof updateEventSchema>;
 export type AddSeatsInput = z.input<typeof addSeatsSchema>;
+
+// ---------------------------------------------------------------------------
+// Search (query-string input: every value arrives as a string, blanks mean "absent")
+// ---------------------------------------------------------------------------
+
+const blankToUndefined = (value: unknown) =>
+  typeof value === 'string' && value.trim() === '' ? undefined : value;
+
+const optionalText = z.preprocess(blankToUndefined, z.string().trim().max(100).optional());
+
+const optionalPrice = z.preprocess(
+  blankToUndefined,
+  z.coerce
+    .number('must be a number')
+    .min(0, 'must not be negative')
+    .max(MAX_PRICE)
+    .transform(toCents)
+    .optional(),
+);
+
+/** A date-only value means the whole day (UTC): start of day for "from", end of day for "to". */
+const dateBound = (bound: 'start' | 'end') =>
+  z.preprocess(
+    blankToUndefined,
+    z
+      .union([z.iso.date(), z.iso.datetime({ offset: true })], 'must be an ISO-8601 date or date-time')
+      .transform((value) => {
+        if (value.length > 10) return new Date(value).toISOString();
+        return bound === 'start' ? `${value}T00:00:00.000Z` : `${value}T23:59:59.999Z`;
+      })
+      .optional(),
+  );
+
+export const searchEventsSchema = z
+  .object({
+    q: optionalText,
+    name: optionalText,
+    venue: optionalText,
+    category: z.preprocess(blankToUndefined, z.string().trim().toLowerCase().max(30).optional()),
+    from: dateBound('start'),
+    to: dateBound('end'),
+    minPrice: optionalPrice,
+    maxPrice: optionalPrice,
+    includePast: z.preprocess(
+      blankToUndefined,
+      z
+        .enum(['true', 'false'], 'must be "true" or "false"')
+        .transform((value) => value === 'true')
+        .optional(),
+    ),
+  })
+  .refine((v) => v.minPrice === undefined || v.maxPrice === undefined || v.minPrice <= v.maxPrice, {
+    message: 'minPrice must not exceed maxPrice',
+    path: ['minPrice'],
+  })
+  .refine((v) => v.from === undefined || v.to === undefined || v.from <= v.to, {
+    message: 'from must not be after to',
+    path: ['from'],
+  });
+
+export type SearchEventsInput = Record<string, string | undefined>;

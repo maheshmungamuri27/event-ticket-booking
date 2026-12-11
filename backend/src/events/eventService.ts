@@ -6,13 +6,18 @@ import type { EventRepository } from './eventRepository.js';
 import {
   addSeatsSchema,
   createEventSchema,
+  searchEventsSchema,
   updateEventSchema,
   type AddSeatsInput,
   type CreateEventInput,
+  type SearchEventsInput,
   type UpdateEventInput,
 } from './eventSchemas.js';
 import { fromCents } from './money.js';
 import type { EventRecord, EventView } from './types.js';
+
+/** The later of two ISO timestamps, ignoring `undefined`. */
+const maxDefined = (a: string | undefined, b: string): string => (a !== undefined && a > b ? a : b);
 
 /** Event catalogue management: creation, lookup, update, deletion and seat top-ups. */
 export class EventService {
@@ -47,6 +52,28 @@ export class EventService {
   /** All events that have not started yet, soonest first. */
   listUpcoming(): EventView[] {
     return this.events.findUpcoming(this.clock.now().toISOString()).map((e) => this.toView(e));
+  }
+
+  /**
+   * Filters events by name, venue, category, date range and price range.
+   * Events that already started are excluded unless `includePast=true`.
+   */
+  search(query: SearchEventsInput): EventView[] {
+    const filters = parseOrThrow(searchEventsSchema, query);
+    const now = this.clock.now().toISOString();
+
+    const earliest = filters.includePast ? filters.from : maxDefined(filters.from, now);
+    const records = this.events.search({
+      text: filters.q,
+      name: filters.name,
+      venue: filters.venue,
+      category: filters.category,
+      startsFrom: earliest,
+      startsTo: filters.to,
+      minPriceCents: filters.minPrice,
+      maxPriceCents: filters.maxPrice,
+    });
+    return records.map((record) => this.toView(record));
   }
 
   update(id: string, input: UpdateEventInput): EventView {
