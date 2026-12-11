@@ -135,6 +135,17 @@ export class EventRepository {
     this.db.prepare('UPDATE events SET seats_available = seats_available + ? WHERE id = ?').run(delta, id);
   }
 
+  /**
+   * Takes `count` seats if, and only if, that many remain. The guard lives in the statement itself,
+   * so seats can never go negative even if two requests race. Returns whether the seats were taken.
+   */
+  reserveSeats(id: string, count: number): boolean {
+    const result = this.db
+      .prepare('UPDATE events SET seats_available = seats_available - ? WHERE id = ? AND seats_available >= ?')
+      .run(count, id, count);
+    return result.changes === 1;
+  }
+
   delete(id: string): void {
     this.db.prepare('DELETE FROM events WHERE id = ?').run(id);
   }

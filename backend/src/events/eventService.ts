@@ -16,6 +16,11 @@ import {
 import { fromCents } from './money.js';
 import type { EventRecord, EventView } from './types.js';
 
+/** What the event catalogue needs to know about bookings (implemented by the booking module). */
+export interface BookingActivity {
+  hasConfirmedBookings(eventId: string): boolean;
+}
+
 /** The later of two ISO timestamps, ignoring `undefined`. */
 const maxDefined = (a: string | undefined, b: string): string => (a !== undefined && a > b ? a : b);
 
@@ -24,6 +29,7 @@ export class EventService {
   constructor(
     private readonly events: EventRepository,
     private readonly clock: Clock,
+    private readonly bookingActivity: BookingActivity,
   ) {}
 
   create(input: CreateEventInput): EventView {
@@ -90,6 +96,12 @@ export class EventService {
 
   delete(id: string): void {
     this.requireRecord(id);
+    if (this.bookingActivity.hasConfirmedBookings(id)) {
+      throw new ConflictError(
+        'This event has confirmed bookings. Cancel them before deleting the event',
+        'EVENT_HAS_BOOKINGS',
+      );
+    }
     this.events.delete(id);
   }
 

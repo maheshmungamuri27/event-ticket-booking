@@ -28,7 +28,7 @@ CREATE INDEX IF NOT EXISTS idx_events_starts_at ON events (starts_at);
 CREATE TABLE IF NOT EXISTS bookings (
   id                TEXT PRIMARY KEY,
   user_id           TEXT NOT NULL REFERENCES users (id),
-  event_id          TEXT NOT NULL REFERENCES events (id),
+  event_id          TEXT NOT NULL REFERENCES events (id) ON DELETE CASCADE,
   tickets           INTEGER NOT NULL CHECK (tickets >= 1),
   unit_price_cents  INTEGER NOT NULL,
   total_price_cents INTEGER NOT NULL,

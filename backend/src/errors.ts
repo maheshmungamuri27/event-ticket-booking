@@ -43,3 +43,16 @@ export class ConflictError extends AppError {
     super(409, code, message);
   }
 }
+
+/** Thrown when a booking asks for more tickets than remain (or the event is sold out). */
+export class InsufficientSeatsError extends AppError {
+  constructor(seatsAvailable: number) {
+    super(
+      400,
+      'INSUFFICIENT_SEATS',
+      seatsAvailable === 0
+        ? 'This event is sold out'
+        : `Only ${seatsAvailable} seat${seatsAvailable === 1 ? '' : 's'} available`,
+    );
+  }
+}
