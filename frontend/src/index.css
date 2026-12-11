@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+/* Palette: night ink, ultramarine, paper, and a ticket-stock yellow for the one thing that matters (the stub). */
+@theme {
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #15133b;
+  --color-ink-soft: #4a4875;
+  --color-paper: #f4f4fb;
+  --color-stub: #ffc53d;
+  --color-ultra: #3d3bf3;
+  --color-ultra-deep: #2826c9;
+  --color-signal: #e5484d;
+  --color-mint: #12a594;
+  --color-line: #dcdcee;
+
+  --color-cat-concert: #7c3aed;
+  --color-cat-conference: #0e7490;
+  --color-cat-sports: #c2410c;
+  --color-cat-theatre: #be185d;
+  --color-cat-other: #4a4875;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ultra);
+  outline-offset: 2px;
+}
+
+/*
+ * The ticket: a card whose right-hand stub is separated by a perforation, with half-circle
+ * notches punched out of the top and bottom edge using radial-gradient masks.
+ */
+.ticket {
+  --notch: 11px;
+  --stub-width: 8.5rem;
+  background: white;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub-width)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub-width)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub-width)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at calc(100% - var(--stub-width)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  filter: drop-shadow(0 1px 0 var(--color-line));
+}
+
+.ticket-perforation {
+  background-image: linear-gradient(to bottom, var(--color-line) 50%, transparent 50%);
+  background-size: 2px 10px;
+  width: 2px;
+}
+
+@media (max-width: 40rem) {
+  .ticket {
+    --stub-width: 6.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
