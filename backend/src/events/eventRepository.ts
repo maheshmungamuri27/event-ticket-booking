@@ -74,14 +74,6 @@ export class EventRepository {
     return row && toRecord(row);
   }
 
-  /** Events starting at or after `nowIso`, soonest first. */
-  findUpcoming(nowIso: string): EventRecord[] {
-    const rows = this.db
-      .prepare('SELECT * FROM events WHERE starts_at >= ? ORDER BY starts_at ASC, code ASC')
-      .all(nowIso) as EventRow[];
-    return rows.map(toRecord);
-  }
-
   /** Events matching every supplied criterion, soonest first. */
   search(criteria: EventCriteria): EventRecord[] {
     const where: string[] = [];

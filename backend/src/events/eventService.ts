@@ -51,7 +51,7 @@ export class EventService {
 
   /** All events that have not started yet, soonest first. */
   listUpcoming(): EventView[] {
-    return this.events.findUpcoming(this.clock.now().toISOString()).map((e) => this.toView(e));
+    return this.search({});
   }
 
   /**
