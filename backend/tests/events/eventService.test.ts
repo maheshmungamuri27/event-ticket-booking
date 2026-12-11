@@ -119,9 +119,9 @@ describe('EventService', () => {
     });
 
     it('rejects a code that belongs to another event', () => {
-      ctx.eventService.create(eventInput({ code: 'A' }));
-      const second = ctx.eventService.create(eventInput({ code: 'B' }));
-      expect(() => ctx.eventService.update(second.id, { code: 'a' })).toThrow(ConflictError);
+      ctx.eventService.create(eventInput({ code: 'EVT-A' }));
+      const second = ctx.eventService.create(eventInput({ code: 'EVT-B' }));
+      expect(() => ctx.eventService.update(second.id, { code: 'evt-a' })).toThrow(ConflictError);
     });
 
     it('does not let seats be changed through a details update', () => {
