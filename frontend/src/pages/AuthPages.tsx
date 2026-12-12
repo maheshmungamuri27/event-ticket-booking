@@ -11,16 +11,13 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
       <aside className="relative hidden overflow-hidden bg-ink p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <Brand className="text-2xl" />
         <div>
-          <div className="ticket mb-10 flex w-[26rem] max-w-full rotate-[-4deg] text-ink shadow-2xl" style={{ '--stub-width': '7rem' } as React.CSSProperties}>
-            <div className="flex-1 p-6">
-              <p className="text-sm font-semibold text-cat-concert">Find your crowd</p>
-              <p className="font-display text-3xl leading-tight font-extrabold">Your next plan is live</p>
-              <p className="mt-2 text-ink-soft">Pick a date. Claim a seat.</p>
-            </div>
-            <div className="ticket-perforation my-3" />
-            <div className="flex w-[7rem] flex-col items-center justify-center bg-stub/30">
-              <p className="font-display text-2xl font-extrabold">LIVE</p>
-              <p className="text-xs text-ink-soft">events</p>
+          <div className="relative mb-10 aspect-[16/10] w-[26rem] max-w-full overflow-hidden rounded-lg shadow-2xl">
+            <img className="absolute inset-0 h-full w-full object-cover" src="/images/concert.jpg" alt="People enjoying a live concert" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
+            <div className="absolute bottom-5 left-5 max-w-[17rem]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-stub">Find your crowd</p>
+              <p className="mt-1 font-display text-3xl leading-tight font-extrabold">Your next plan is live</p>
+              <p className="mt-1 text-white/75">Pick a date. Claim a seat.</p>
             </div>
           </div>
           <p className="max-w-sm text-lg text-white/75">Discover what is happening, meet the moment, and keep every ticket organized.</p>
