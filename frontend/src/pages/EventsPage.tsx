@@ -82,7 +82,7 @@ export function EventsPage() {
           <div>
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-stub">What’s happening</p>
             <h1 className="text-4xl font-extrabold sm:text-5xl">Find your next night out</h1>
-            <p className="mt-2 max-w-prose text-white/70">Concerts, conferences, sports and theatre. Pick your scene and grab your spot.</p>
+            <p className="mt-2 max-w-prose text-white/70">Music, festivals, conferences, sports, comedy, workshops and community plans. Pick your scene.</p>
           </div>
           <div className="shrink-0 text-right">
             <p className="font-display text-3xl font-extrabold text-stub">{events?.length ?? '—'}</p>

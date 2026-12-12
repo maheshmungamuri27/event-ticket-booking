@@ -42,7 +42,7 @@ const DEMO_EVENTS: DemoEvent[] = [
 ];
 
 /** Adds a handful of upcoming events (relative to the clock) so a fresh install has something to show. */
-export function seedDemoEvents({ eventService, clock }: Pick<Container, 'eventService' | 'clock'>): void {
+export function seedDemoEvents({ eventService, clock, db }: Pick<Container, 'eventService' | 'clock' | 'db'>): void {
   const now = clock.now();
 
   for (const demo of DEMO_EVENTS) {
@@ -60,6 +60,17 @@ export function seedDemoEvents({ eventService, clock }: Pick<Container, 'eventSe
       });
     } catch (error) {
       if (!(error instanceof ConflictError)) throw error;
+
+      const existing = db.prepare('SELECT id FROM events WHERE code = ?').get(demo.code) as { id: string } | undefined;
+      if (existing) {
+        eventService.update(existing.id, {
+          name: demo.name,
+          venue: demo.venue,
+          category: demo.category,
+          startsAt: start.toISOString(),
+          price: demo.price,
+        });
+      }
     }
   }
 }
