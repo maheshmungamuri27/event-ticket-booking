@@ -1,0 +1,127 @@
+# Stubby: Event Ticket Booking System
+
+A full-stack event ticket booking app built for the Incubyte TDD kata.
+
+- **Backend:** Node.js 22, TypeScript, Express 5, SQLite (`better-sqlite3`), JWT auth, zod validation
+- **Frontend:** React 19, Vite, Tailwind CSS v4, React Router
+- **Tests:** Vitest (backend unit + HTTP integration with supertest; frontend with Testing Library)
+
+Users register and log in, browse and search upcoming events, book a chosen number of tickets and cancel before the event starts. Admins create, edit and delete events and add seats.
+
+## Screenshots
+
+| Events | Book dialog |
+| --- | --- |
+| ![Events](docs/screenshots/03-events.png) | ![Book](docs/screenshots/04-book-dialog.png) |
+
+| My bookings | Mobile |
+| --- | --- |
+| ![Bookings](docs/screenshots/06-my-bookings.png) | ![Mobile](docs/screenshots/08-mobile-events.png) |
+
+| Admin: events | Admin: duplicate code rejected |
+| --- | --- |
+| ![Admin](docs/screenshots/09-admin-events.png) | ![Duplicate](docs/screenshots/10-admin-duplicate-code.png) |
+
+More in [`docs/screenshots`](docs/screenshots). Screenshots were captured in a sandbox that could not load Google Fonts, so they show system fallback fonts; the app loads Bricolage Grotesque and Instrument Sans in a normal browser.
+
+## Run it locally
+
+Requires Node 22+.
+
+```bash
+# 1. Backend (http://localhost:4000)
+cd backend
+npm install
+cp .env.example .env        # optional; the values below are also the defaults for development
+npm run seed                # creates admin@example.com / admin12345 and 8 demo events
+npm run dev
+
+# 2. Frontend (http://localhost:5173), in a second terminal
+cd frontend
+npm install
+npm run dev                 # proxies /api to localhost:4000
+```
+
+`npm run dev` reads environment variables from your shell, so export the ones you need (see `backend/.env.example`). Key settings: `JWT_SECRET` (required when `NODE_ENV=production`), `DATABASE_PATH`, `CORS_ORIGIN`, and `ADMIN_EMAIL`/`ADMIN_PASSWORD` to create an administrator at start-up.
+
+Public registration always creates a regular user. Admins are provisioned only with `ADMIN_EMAIL`/`ADMIN_PASSWORD` or `npm run seed`.
+
+### Tests
+
+```bash
+cd backend  && npm test            # or: npm run test:coverage
+cd frontend && npm test
+```
+
+The full results and coverage are in [`docs/test-report.md`](docs/test-report.md): backend 158 tests, about 96% statement and 92% branch coverage; frontend 33 tests.
+
+## API
+
+All endpoints except `/api/health`, `/api/auth/register` and `/api/auth/login` need `Authorization: Bearer <token>`.
+
+| Method and path | Access | Notes |
+| --- | --- | --- |
+| `POST /api/auth/register` | public | `{ name, email, password }` creates a regular user |
+| `POST /api/auth/login` | public | returns `{ token, user }` |
+| `GET /api/auth/me` | user | current user |
+| `POST /api/events` | admin | create event; duplicate code is `409 EVENT_CODE_TAKEN` |
+| `GET /api/events` | user | upcoming events, soonest first |
+| `GET /api/events/search` | user | `q`, `name`, `venue`, `category`, `from`, `to`, `minPrice`, `maxPrice`, `includePast` |
+| `GET /api/events/:id` | user | single event |
+| `PUT /api/events/:id` | admin | partial update; seats cannot be changed here |
+| `DELETE /api/events/:id` | admin | `409 EVENT_HAS_BOOKINGS` if confirmed bookings exist |
+| `POST /api/events/:id/add-seats` | admin | `{ "seats": 50 }` |
+| `POST /api/events/:id/book` | user | `{ "tickets": 2 }` |
+| `GET /api/bookings/me` | user | own bookings with event details and `canCancel` |
+| `POST /api/bookings/:id/cancel` | owner | only before the event starts, never twice |
+
+Errors use one envelope: `{ "error": { "code", "message", "details?" } }`.
+
+### Business rules and the choices I made
+
+- **Event code:** unique, case-insensitive (stored upper-case), enforced on create and update.
+- **Ticket count:** a whole number from 1 up to the seats available, otherwise `400` (`VALIDATION_ERROR` or `INSUFFICIENT_SEATS`) and seats do not change.
+- **Past events:** booking an event that has started is `409 EVENT_STARTED`. The exact start time counts as started.
+- **Booking record:** stores user, event, tickets, unit price at booking time, total, booking time and status. Totals are computed in integer cents.
+- **Cancellation:** owner only (`403` otherwise), only before the start (`409`), never twice (`409`). Seats are returned.
+- **Atomicity:** booking and cancelling run in one SQLite transaction, and seats are taken with a guarded `UPDATE ... WHERE seats_available >= n`, so seats cannot go negative.
+- **Events with bookings:** deleting an event with confirmed bookings is refused; once all are cancelled it can be deleted.
+- **Past events can be created** (for example to backfill), but they are hidden from the upcoming list.
+
+## Architecture
+
+```
+backend/src
+  auth/      users, JWT, auth routes
+  events/    event service, repository, schemas, routes
+  bookings/  booking service, repository, routes
+  db/        schema, unit of work (transactions)
+  http/      app, auth middleware, error handler
+  container.ts   composition root (dependency wiring)
+frontend/src
+  api/ auth/ components/ pages/ lib/
+```
+
+Routes are thin, services hold the rules, repositories hold SQL. Dependencies point inward through small interfaces (`Clock`, `UnitOfWork`, `BookingActivity`), so time-dependent rules are tested with a fake clock.
+
+## Development process
+
+Backend work followed red, green, refactor, visible in `git log` as paired `test(...)` then `feat(...)` commits (and a `refactor(...)` commit). The frontend helpers and the two main components were done the same way. CI (`.github/workflows/ci.yml`) runs typecheck, tests with coverage and the build for both packages.
+
+## My AI Usage
+
+> Edit this section so it is true to your own experience before you submit. The facts below describe what happened in this build; the reflection is yours to write.
+
+**Tools:** Claude (Claude Code, model Claude Sonnet 5.5).
+
+**How it was used:**
+- Chose the stack and architecture, and drafted the API shape and business-rule decisions listed above.
+- Wrote the tests first, then the implementation, for the backend and for the frontend helpers and components. Every commit that involved the AI carries a `Co-Authored-By` trailer.
+- Generated the React/Tailwind UI and the visual design (ticket-stub cards), then drove the running app with Playwright to check the flows and capture the screenshots. One real bug was found that way (category colours dropped by Tailwind v4) and fixed.
+- Wrote this README and the CI workflow.
+
+**What went wrong along the way:** one test fixture used one-character event codes that the schema correctly rejects, so the test was fixed rather than the rule. Frontend page components have little automated coverage (see the test report).
+
+**Reflection:** _Write your own: what you reviewed or changed by hand, what you would do differently, and what you learned about working with AI._
+
+The complete, unedited chat export is in [`prompts/`](prompts/).
