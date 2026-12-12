@@ -77,11 +77,21 @@ export function EventsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-4xl font-extrabold sm:text-5xl">Upcoming events</h1>
-          <p className="mt-2 max-w-prose text-ink-soft">Choose an event, pick how many tickets you need, and book.</p>
+      <section className="overflow-hidden rounded-lg bg-ink px-5 py-6 text-white sm:px-7 sm:py-8">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-stub">What’s happening</p>
+            <h1 className="text-4xl font-extrabold sm:text-5xl">Find your next night out</h1>
+            <p className="mt-2 max-w-prose text-white/70">Concerts, conferences, sports and theatre. Pick your scene and grab your spot.</p>
+          </div>
+          <div className="shrink-0 text-right">
+            <p className="font-display text-3xl font-extrabold text-stub">{events?.length ?? '—'}</p>
+            <p className="text-sm text-white/60">upcoming events</p>
+          </div>
         </div>
+      </section>
+
+      <div className="flex justify-end">
         {isAdmin && <Button onClick={() => setDialog({ kind: 'create' })}>New event</Button>}
       </div>
 
@@ -95,9 +105,9 @@ export function EventsPage() {
         </div>
       ) : events.length === 0 && !error ? (
         <div className="rounded-3xl border-2 border-dashed border-line py-16 text-center">
-          <p className="font-display text-2xl font-bold">{filtering ? 'No events match those filters' : 'No upcoming events yet'}</p>
+          <p className="font-display text-2xl font-bold">{filtering ? 'That scene is quiet for now' : 'The next big thing is loading'}</p>
           <p className="mt-1 text-ink-soft">
-            {filtering ? 'Try a different search or clear the filters.' : isAdmin ? 'Create the first event to get started.' : 'Check back soon.'}
+            {filtering ? 'Try another search or clear the filters.' : isAdmin ? 'Create the first event to get started.' : 'Fresh plans will appear here soon.'}
           </p>
           {filtering && (
             <Button variant="secondary" className="mt-5" onClick={() => setFilters({})}>

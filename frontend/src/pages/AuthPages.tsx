@@ -13,19 +13,19 @@ function AuthShell({ title, subtitle, children, footer }: { title: string; subti
         <div>
           <div className="ticket mb-10 flex w-[26rem] max-w-full rotate-[-4deg] text-ink shadow-2xl" style={{ '--stub-width': '7rem' } as React.CSSProperties}>
             <div className="flex-1 p-6">
-              <p className="text-sm font-semibold text-cat-concert">Concert</p>
-              <p className="font-display text-3xl leading-tight font-extrabold">Your seat is waiting</p>
-              <p className="mt-2 text-ink-soft">Tonight · 7:00 pm</p>
+              <p className="text-sm font-semibold text-cat-concert">Find your crowd</p>
+              <p className="font-display text-3xl leading-tight font-extrabold">Your next plan is live</p>
+              <p className="mt-2 text-ink-soft">Pick a date. Claim a seat.</p>
             </div>
             <div className="ticket-perforation my-3" />
             <div className="flex w-[7rem] flex-col items-center justify-center bg-stub/30">
-              <p className="font-display text-2xl font-extrabold">×2</p>
-              <p className="text-xs text-ink-soft">tickets</p>
+              <p className="font-display text-2xl font-extrabold">LIVE</p>
+              <p className="text-xs text-ink-soft">events</p>
             </div>
           </div>
-          <p className="max-w-sm text-lg text-white/75">Browse upcoming events, book the seats you want, and manage everything in one place.</p>
+          <p className="max-w-sm text-lg text-white/75">Discover what is happening, meet the moment, and keep every ticket organized.</p>
         </div>
-        <p className="text-sm text-white/40">Stubby event tickets</p>
+        <p className="text-sm text-white/40">Discover. Book. Show up.</p>
       </aside>
       <main className="flex items-center justify-center p-6">
         <div className="w-full max-w-sm">
