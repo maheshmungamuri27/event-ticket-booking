@@ -5,6 +5,7 @@ import { ToastProvider } from './components/Toasts';
 import { Spinner } from './components/ui';
 import { BookingsPage } from './pages/BookingsPage';
 import { EventsPage } from './pages/EventsPage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
 import { LoginPage, RegisterPage } from './pages/AuthPages';
 
 /** Wraps pages that need a logged-in user; sends everyone else to the login page and back again. */
@@ -42,6 +43,7 @@ export function App() {
             <Route element={<RequireAuth />}>
               <Route path="/" element={<EventsPage />} />
               <Route path="/bookings" element={<BookingsPage />} />
+              <Route path="/analytics" element={<AnalyticsPage />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

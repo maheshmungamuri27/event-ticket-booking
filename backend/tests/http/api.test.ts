@@ -39,6 +39,26 @@ describe('HTTP API', () => {
       expect(res.status).toBe(400);
       expect(res.body.error.code).toBe('INVALID_JSON');
     });
+
+    it('reports admin analytics with demand and revenue totals', async () => {
+      const event = await createEvent({ seatsAvailable: 50, price: 25 });
+      await api.http.post(`/api/events/${event.id}/book`).set(...alice.auth).send({ tickets: 2 });
+
+      const adminRes = await api.http.get('/api/admin/analytics').set(...admin.auth);
+      expect(adminRes.status).toBe(200);
+      expect(adminRes.body).toMatchObject({
+        confirmedBookings: 1,
+        ticketsSold: 2,
+        grossRevenueCents: 5000,
+        activeEvents: 1,
+      });
+
+      const userRes = await api.http.get('/api/admin/analytics').set(...alice.auth);
+      expect(userRes.status).toBe(403);
+
+      const publicRes = await api.http.get('/api/admin/analytics');
+      expect(publicRes.status).toBe(401);
+    });
   });
 
   describe('auth', () => {

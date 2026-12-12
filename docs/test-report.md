@@ -6,8 +6,8 @@ Generated from `npm run test:coverage` in each package.
 
 ```
  Test Files  7 passed (7)
-      Tests  158 passed (158)
-   Duration  2.31s (tests 61%, import 28%, worker 8%, transform 3%)
+      Tests  159 passed (159)
+   Duration  1.59s (tests 38%, import 62%)
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 

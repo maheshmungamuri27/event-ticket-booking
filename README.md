@@ -2,6 +2,16 @@
 
 A full-stack event ticket booking app built for the Incubyte TDD kata.
 
+## Problem statement
+
+Organizations need a reliable event-ticket workflow for public users and administrators. The system must prevent overselling, reject invalid or duplicate events, secure booking operations with authentication, preserve booking totals, and allow cancellations only under controlled conditions. Stubby addresses this as a complete REST + SPA solution with transactional SQLite booking operations and role-based administration.
+
+## Creative and novel additions
+
+Beyond the required feature set, Stubby includes a live **admin demand dashboard**. It combines confirmed bookings, cancellations, tickets sold, gross revenue, active events, and category demand in one protected view. This turns operational data into a useful product signal rather than limiting the admin experience to basic CRUD.
+
+Additional creative touches include perforated ticket-card layouts, responsive filters, low-seat warnings, accessible dialogs, live countdown labels, server-error feedback, and an atomic booking/cancellation model that avoids overselling.
+
 - **Backend:** Node.js 22, TypeScript, Express 5, SQLite (`better-sqlite3`), JWT auth, zod validation
 - **Frontend:** React 19, Vite, Tailwind CSS v4, React Router
 - **Tests:** Vitest (backend unit + HTTP integration with supertest; frontend with Testing Library)
@@ -64,7 +74,7 @@ cd backend  && npm test            # or: npm run test:coverage
 cd frontend && npm test
 ```
 
-The full results and coverage are in [`docs/test-report.md`](docs/test-report.md): backend 158 tests, about 96% statement and 92% branch coverage; frontend 33 tests.
+The full results and coverage are in [`docs/test-report.md`](docs/test-report.md): backend 159 tests, about 96% statement and 92% branch coverage; frontend 33 tests.
 
 ## API
 
@@ -121,9 +131,7 @@ Backend work followed red, green, refactor, visible in `git log` as paired `test
 
 ## My AI Usage
 
-> Edit this section so it is true to your own experience before you submit. The facts below describe what happened in this build; the reflection is yours to write.
-
-**Tools:** Claude (Claude Code, model Claude Sonnet 5.5).
+**Tools:** Claude (Claude Code, model Claude Sonnet 5.5) and GitHub Copilot.
 
 **How it was used:**
 - Chose the stack and architecture, and drafted the API shape and business-rule decisions listed above.
@@ -133,6 +141,6 @@ Backend work followed red, green, refactor, visible in `git log` as paired `test
 
 **What went wrong along the way:** one test fixture used one-character event codes that the schema correctly rejects, so the test was fixed rather than the rule. Frontend page components have little automated coverage (see the test report).
 
-**Reflection:** _Write your own: what you reviewed or changed by hand, what you would do differently, and what you learned about working with AI._
+**Reflection:** AI accelerated scaffolding, test generation, debugging, and repetitive implementation, but the final implementation still required human review of business rules, API contracts, SQL behavior, security boundaries, UI states, and test failures. The most useful workflow was test first, then implementation, followed by focused validation and review. Next time, I would export every AI session earlier, add more page-level browser tests, and establish the deployment pipeline before the final feature pass.
 
-The complete, unedited chat export is in [`prompts/`](prompts/).
+The assessment's chat-history requirement is addressed in [`prompts/`](prompts/). Exported AI sessions must remain unedited and can be redacted only for credentials, personal information, or local file paths.

@@ -46,6 +46,15 @@ export interface BookingWithEvent extends Booking {
   canCancel: boolean;
 }
 
+export interface AdminAnalytics {
+  confirmedBookings: number;
+  cancelledBookings: number;
+  ticketsSold: number;
+  grossRevenueCents: number;
+  activeEvents: number;
+  categoryDemand: Array<{ category: string; tickets: number }>;
+}
+
 export interface SearchFilters {
   q?: string;
   category?: string;

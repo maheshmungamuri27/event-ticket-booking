@@ -26,6 +26,15 @@ export interface BookingWithEventRecord extends BookingRecord {
   event: { id: string; code: string; name: string; venue: string; category: string; startsAt: string };
 }
 
+export interface AdminAnalytics {
+  confirmedBookings: number;
+  cancelledBookings: number;
+  ticketsSold: number;
+  grossRevenueCents: number;
+  activeEvents: number;
+  categoryDemand: Array<{ category: string; tickets: number }>;
+}
+
 const toRecord = (row: BookingRow): BookingRecord => ({
   id: row.id,
   userId: row.user_id,
@@ -93,5 +102,36 @@ export class BookingRepository {
       .prepare("SELECT 1 FROM bookings WHERE event_id = ? AND status = 'confirmed' LIMIT 1")
       .get(eventId);
     return row !== undefined;
+  }
+
+  analytics(now: string): AdminAnalytics {
+    const totals = this.db.prepare(`
+      SELECT
+        SUM(CASE WHEN status = 'confirmed' THEN 1 ELSE 0 END) AS confirmedBookings,
+        SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelledBookings,
+        SUM(CASE WHEN status = 'confirmed' THEN tickets ELSE 0 END) AS ticketsSold,
+        SUM(CASE WHEN status = 'confirmed' THEN total_price_cents ELSE 0 END) AS grossRevenueCents
+      FROM bookings
+    `).get() as { confirmedBookings: number | null; cancelledBookings: number | null; ticketsSold: number | null; grossRevenueCents: number | null };
+
+    const active = this.db.prepare("SELECT COUNT(*) AS count FROM events WHERE starts_at > ?").get(now) as { count: number };
+    const categoryDemand = this.db.prepare(`
+      SELECT e.category, SUM(b.tickets) AS tickets
+      FROM bookings b
+      JOIN events e ON e.id = b.event_id
+      WHERE b.status = 'confirmed'
+      GROUP BY e.category
+      ORDER BY tickets DESC, e.category ASC
+      LIMIT 6
+    `).all() as Array<{ category: string; tickets: number }>;
+
+    return {
+      confirmedBookings: totals.confirmedBookings ?? 0,
+      cancelledBookings: totals.cancelledBookings ?? 0,
+      ticketsSold: totals.ticketsSold ?? 0,
+      grossRevenueCents: totals.grossRevenueCents ?? 0,
+      activeEvents: active.count,
+      categoryDemand,
+    };
   }
 }

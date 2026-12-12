@@ -1,5 +1,5 @@
 import { apiRequest } from './client';
-import type { Booking, BookingWithEvent, EventInput, EventItem, SearchFilters, User } from './types';
+import type { AdminAnalytics, Booking, BookingWithEvent, EventInput, EventItem, SearchFilters, User } from './types';
 
 export const authApi = {
   register: (input: { name: string; email: string; password: string }) =>
@@ -18,6 +18,10 @@ export const eventsApi = {
   remove: (id: string) => apiRequest<void>(`/api/events/${id}`, { method: 'DELETE' }),
   addSeats: (id: string, seats: number) =>
     apiRequest<EventItem>(`/api/events/${id}/add-seats`, { method: 'POST', body: { seats } }),
+};
+
+export const adminApi = {
+  analytics: () => apiRequest<AdminAnalytics>('/api/admin/analytics'),
 };
 
 export const bookingsApi = {

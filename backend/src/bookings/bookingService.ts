@@ -95,4 +95,8 @@ export class BookingService {
   hasConfirmedBookings(eventId: string): boolean {
     return this.bookings.hasConfirmedBookings(eventId);
   }
+
+  analytics() {
+    return this.bookings.analytics(this.clock.now().toISOString());
+  }
 }
