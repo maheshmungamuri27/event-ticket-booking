@@ -34,7 +34,11 @@ const DEMO_EVENTS: DemoEvent[] = [
   { code: 'DEMO-CRICKET', name: 'City Premier Cricket Final', venue: 'Narendra Modi Stadium, Ahmedabad', category: 'sports', inDays: 10, hour: 18, price: 999, seats: 800 },
   { code: 'DEMO-MARATHON', name: 'Sunrise 10K Run', venue: 'Marine Drive, Mumbai', category: 'sports', inDays: 28, hour: 6, price: 499, seats: 600 },
   { code: 'DEMO-PLAY', name: 'The Last Ticket - A Stage Play', venue: 'Prithvi Theatre, Mumbai', category: 'theatre', inDays: 8, hour: 20, price: 799, seats: 90 },
-  { code: 'DEMO-IMPROV', name: 'Improv Comedy Night', venue: 'Rangashankara, Bengaluru', category: 'theatre', inDays: 3, hour: 19, price: 599, seats: 6 },
+  { code: 'DEMO-IMPROV', name: 'Improv Comedy Night', venue: 'Rangashankara, Bengaluru', category: 'comedy', inDays: 3, hour: 19, price: 599, seats: 6 },
+  { code: 'DEMO-FEST', name: 'Pulse Street Arts Festival', venue: 'Phoenix MarketCity, Bengaluru', category: 'festival', inDays: 18, hour: 15, price: 1299, seats: 500 },
+  { code: 'DEMO-WORKSHOP', name: 'Build Your First 3D Web Experience', venue: 'Kerala Startup Mission, Kochi', category: 'workshop', inDays: 12, hour: 11, price: 899, seats: 80 },
+  { code: 'DEMO-COMMUNITY', name: 'Creators & Coffee Meetup', venue: 'The Hive, Pune', category: 'community', inDays: 5, hour: 17, price: 299, seats: 150 },
+  { code: 'DEMO-DESIGN', name: 'Gen Z Product Design Sprint', venue: 'CULT House, Mumbai', category: 'workshop', inDays: 24, hour: 10, price: 1799, seats: 60 },
 ];
 
 /** Adds a handful of upcoming events (relative to the clock) so a fresh install has something to show. */

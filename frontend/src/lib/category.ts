@@ -1,4 +1,4 @@
-export const CATEGORIES = ['concert', 'conference', 'sports', 'theatre'] as const;
+export const CATEGORIES = ['concert', 'festival', 'conference', 'sports', 'theatre', 'comedy', 'workshop', 'community'] as const;
 
 /** CSS colour (a theme variable) for a category; unknown categories share one neutral colour. */
 export const categoryColor = (category: string): string =>
