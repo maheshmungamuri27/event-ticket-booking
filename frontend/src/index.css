@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /* Palette: night ink, ultramarine, paper, and a ticket-stock yellow for the one thing that matters (the stub). */
-@theme {
+@theme static {
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 

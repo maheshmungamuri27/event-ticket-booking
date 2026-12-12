@@ -39,7 +39,7 @@ export function SearchFilters({ filters, onChange }: SearchFiltersProps) {
           <input
             type="search"
             aria-label="Search events"
-            placeholder="Search by name, venue or event code"
+            placeholder="Search events"
             value={filters.q ?? ''}
             onChange={(e) => set({ q: e.target.value })}
             className={`${input} pl-10`}
