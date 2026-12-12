@@ -20,13 +20,13 @@ Users register and log in, browse and search upcoming events, book a chosen numb
 
 ## Screenshots
 
-| Events | Book dialog |
+| Current events | Current analytics |
 | --- | --- |
-| ![Events](docs/screenshots/03-events.png) | ![Book](docs/screenshots/04-book-dialog.png) |
+| ![Current events](docs/screenshots/11-current-events.png) | ![Current analytics](docs/screenshots/12-current-analytics.png) |
 
-| My bookings | Mobile |
+| Current bookings | Mobile |
 | --- | --- |
-| ![Bookings](docs/screenshots/06-my-bookings.png) | ![Mobile](docs/screenshots/08-mobile-events.png) |
+| ![Current bookings](docs/screenshots/13-current-bookings.png) | ![Mobile](docs/screenshots/08-mobile-events.png) |
 
 | Admin: events | Admin: duplicate code rejected |
 | --- | --- |
