@@ -33,11 +33,9 @@ export function NavBar() {
           <NavLink to="/bookings" className={link}>
             My bookings
           </NavLink>
-          {user?.role === 'admin' && (
-            <NavLink to="/analytics" className={link}>
-              Analytics
-            </NavLink>
-          )}
+          <NavLink to="/analytics" className={link}>
+            Analytics
+          </NavLink>
         </nav>
         <div className="flex items-center gap-3 text-sm">
           <span className="hidden text-white/70 sm:inline">

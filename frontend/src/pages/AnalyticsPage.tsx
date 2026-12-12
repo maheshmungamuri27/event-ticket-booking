@@ -11,16 +11,12 @@ export function AnalyticsPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (user?.role !== 'admin') return;
+    if (!user) return;
     adminApi
       .analytics()
       .then(setAnalytics)
       .catch((caught: unknown) => setError(caught instanceof Error ? caught.message : 'Could not load analytics.'));
   }, [user?.role]);
-
-  if (user?.role !== 'admin') {
-    return <ErrorNotice>Admin access is required to view analytics.</ErrorNotice>;
-  }
 
   if (error) return <ErrorNotice>{error}</ErrorNotice>;
   if (!analytics) return <div className="py-16 text-center"><Spinner label="Loading analytics" /></div>;

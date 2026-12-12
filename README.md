@@ -8,7 +8,7 @@ Organizations need a reliable event-ticket workflow for public users and adminis
 
 ## Creative and novel additions
 
-Beyond the required feature set, Stubby includes a live **admin demand dashboard**. It combines confirmed bookings, cancellations, tickets sold, gross revenue, active events, and category demand in one protected view. This turns operational data into a useful product signal rather than limiting the admin experience to basic CRUD.
+Beyond the required feature set, Stubby includes a live **authenticated demand dashboard**. It combines confirmed bookings, cancellations, tickets sold, gross revenue, active events, and category demand in one protected view. This turns operational data into a useful product signal rather than limiting the admin experience to basic CRUD.
 
 Additional creative touches include perforated ticket-card layouts, responsive filters, low-seat warnings, accessible dialogs, live countdown labels, server-error feedback, and an atomic booking/cancellation model that avoids overselling.
 

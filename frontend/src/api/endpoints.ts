@@ -21,7 +21,7 @@ export const eventsApi = {
 };
 
 export const adminApi = {
-  analytics: () => apiRequest<AdminAnalytics>('/api/admin/analytics'),
+  analytics: () => apiRequest<AdminAnalytics>('/api/analytics'),
 };
 
 export const bookingsApi = {

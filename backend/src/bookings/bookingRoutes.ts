@@ -1,6 +1,6 @@
 import { Router, type Request } from 'express';
 import type { AuthService } from '../auth/authService.js';
-import { authenticate, currentUser, requireAdmin } from '../http/middleware.js';
+import { authenticate, currentUser } from '../http/middleware.js';
 import type { BookingService } from './bookingService.js';
 
 const idOf = (req: Request): string => String(req.params.id);
@@ -23,7 +23,10 @@ export function bookingRoutes(bookingService: BookingService, authService: AuthS
     res.json(bookingService.cancel(currentUser(req).userId, idOf(req)));
   });
 
-  router.get('/admin/analytics', requireLogin, requireAdmin, (_req, res) => {
+  router.get('/analytics', requireLogin, (_req, res) => {
+    res.json(bookingService.analytics());
+  });
+  router.get('/admin/analytics', requireLogin, (_req, res) => {
     res.json(bookingService.analytics());
   });
 
