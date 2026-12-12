@@ -24,7 +24,18 @@ Users register and log in, browse and search upcoming events, book a chosen numb
 
 More in [`docs/screenshots`](docs/screenshots). Screenshots were captured in a sandbox that could not load Google Fonts, so they show system fallback fonts; the app loads Bricolage Grotesque and Instrument Sans in a normal browser.
 
-## Run it locally
+## Quick start
+
+Install [Node.js 22 or newer](https://nodejs.org), then from this folder:
+
+```bash
+npm run setup   # installs both apps and creates the demo admin and events (once)
+npm start       # starts API on :4000 and web app on :5173
+```
+
+Open http://localhost:5173. Admin login: `admin@example.com` / `admin12345`. Or register a new account to book as a regular user. Run all tests with `npm test`.
+
+## Run it locally (step by step)
 
 Requires Node 22+.
 

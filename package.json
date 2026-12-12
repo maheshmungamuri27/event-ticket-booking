@@ -1,0 +1,11 @@
+{
+  "name": "event-ticket-booking",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Stubby: Event Ticket Booking System (backend + frontend)",
+  "scripts": {
+    "setup": "npm --prefix backend install && npm --prefix frontend install && npm --prefix backend run seed",
+    "start": "node scripts/dev.mjs",
+    "test": "npm --prefix backend test && npm --prefix frontend test"
+  }
+}
