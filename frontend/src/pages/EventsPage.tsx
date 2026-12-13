@@ -105,9 +105,11 @@ export function EventsPage() {
         </div>
       ) : events.length === 0 && !error ? (
         <div className="rounded-3xl border-2 border-dashed border-line py-16 text-center">
-          <p className="font-display text-2xl font-bold">{filtering ? 'That scene is quiet for now' : 'The next big thing is loading'}</p>
+          <p className="font-display text-2xl font-bold">
+            {filtering ? 'That scene is quiet for now' : 'No upcoming events at the moment'}
+          </p>
           <p className="mt-1 text-ink-soft">
-            {filtering ? 'Try another search or clear the filters.' : isAdmin ? 'Create the first event to get started.' : 'Fresh plans will appear here soon.'}
+            {filtering ? 'Try another search or clear the filters.' : isAdmin ? 'Create the first event to get started.' : 'Please check back soon.'}
           </p>
           {filtering && (
             <Button variant="secondary" className="mt-5" onClick={() => setFilters({})}>

@@ -1,5 +1,7 @@
 # Stubby: Event Ticket Booking System
 
+[![CI](https://github.com/maheshmungamuri27/event-ticket-booking/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/maheshmungamuri27/event-ticket-booking/actions/workflows/ci.yml)
+
 **Live demo:** [event-ticket-booking-gilt.vercel.app](https://event-ticket-booking-gilt.vercel.app)
 
 A full-stack event ticket booking app built for the Incubyte TDD kata.
@@ -93,7 +95,7 @@ cd backend  && npm test            # or: npm run test:coverage
 cd frontend && npm test
 ```
 
-The full results and coverage are in [`docs/test-report.md`](docs/test-report.md): backend 159 tests, about 96% statement and 92% branch coverage; frontend 33 tests.
+GitHub Actions runs typechecks, coverage tests and production builds for both packages on every pull request and push to `main` ([workflow](.github/workflows/ci.yml)). The latest local results are in [`docs/test-report.md`](docs/test-report.md): 161 backend tests and 37 frontend tests.
 
 ## API
 

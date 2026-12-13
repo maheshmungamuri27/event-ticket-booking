@@ -1,50 +1,23 @@
 # Test report
 
-Generated from `npm run test:coverage` in each package.
+Generated with the same typecheck, coverage, and build commands used by GitHub Actions.
 
 ## Backend (Vitest, supertest, SQLite)
 
-```
- Test Files  7 passed (7)
-      Tests  159 passed (159)
-   Duration  1.59s (tests 38%, import 62%)
- % Coverage report from v8
--------------------|---------|----------|---------|---------|-------------------
-File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
--------------------|---------|----------|---------|---------|-------------------
-All files          |   96.64 |    91.56 |    99.1 |   98.15 |                   
- src               |   94.64 |    87.75 |   93.75 |   98.03 |                   
-  bootstrap.ts     |   85.71 |       50 |     100 |     100 | 10-58             
-  clock.ts         |      50 |      100 |       0 |      50 | 7                 
-  config.ts        |     100 |    96.42 |     100 |     100 | 37                
-  container.ts     |     100 |       50 |     100 |     100 | 30                
-  errors.ts        |     100 |    85.71 |     100 |     100 | 55                
- src/auth          |      98 |    93.75 |     100 |     100 |                   
-  authRoutes.ts    |   91.66 |       50 |     100 |     100 | 20                
- src/db            |   88.88 |       50 |     100 |     100 |                   
-  database.ts      |   85.71 |       50 |     100 |     100 | 50                
- src/events        |   99.28 |    96.55 |     100 |     100 |                   
-  ...Repository.ts |   98.03 |     92.3 |     100 |     100 | 115,124           
- src/http          |      85 |    80.95 |     100 |   86.84 |                   
-  errorHandler.ts  |   66.66 |     62.5 |     100 |   66.66 | 23-29             
-  middleware.ts    |    92.3 |       90 |     100 |     100 | 36                
--------------------|---------|----------|---------|---------|-------------------
-
-=============================== Coverage summary ===============================
-```
+- Test files: 7 passed
+- Tests: 161 passed
+- Statements: 96.52% (361/374)
+- Branches: 89.32% (159/178)
+- Functions: 98.29% (115/117)
+- Lines: 97.94% (333/340)
 
 ## Frontend (Vitest, Testing Library)
 
-```
- Test Files  4 passed (4)
-      Tests  33 passed (33)
-   Duration  3.15s (environment 55%, setup 20%, tests 16%, worker 4%, import 4%, transform 1%)
-=============================== Coverage summary ===============================
-Statements   : 29.67% ( 119/401 )
-Branches     : 32.87% ( 96/292 )
-Functions    : 21.23% ( 31/146 )
-Lines        : 29.31% ( 102/348 )
-================================================================================
-```
+- Test files: 5 passed
+- Tests: 37 passed
+- Statements: 43.89% (187/426)
+- Branches: 43.87% (136/310)
+- Functions: 36.77% (57/155)
+- Lines: 44.44% (164/369)
 
-Frontend coverage is lower because unit tests cover the formatting helpers, API client, ticket card and booking dialog; the pages were verified end-to-end with Playwright against a running backend (register, search, book, cancel, admin create/duplicate-code/add-seats/delete).
+Frontend tests include the event-list and booking flow, as well as loading, empty-state, and API-error behavior. Frontend coverage is still lower than backend coverage; authentication, analytics, and admin screens are not yet exercised by automated browser-level tests.
