@@ -22,19 +22,19 @@ Users register and log in, browse and search upcoming events, book a chosen numb
 
 ## Screenshots
 
-| Current events | Current analytics |
-| --- | --- |
-| ![Current events](docs/screenshots/11-current-events.png) | ![Current analytics](docs/screenshots/12-current-analytics.png) |
+| Events overview | Workshop filter | Event list |
+| --- | --- | --- |
+| ![Events overview](docs/screenshots/events-overview.png) | ![Workshop filter](docs/screenshots/workshop-filter.png) | ![Event list continuation](docs/screenshots/events-list-continuation.png) |
 
-| Current bookings | Mobile |
-| --- | --- |
-| ![Current bookings](docs/screenshots/13-current-bookings.png) | ![Mobile](docs/screenshots/08-mobile-events.png) |
+| Login | Registration | Booking dialog |
+| --- | --- | --- |
+| ![Login](docs/screenshots/login.png) | ![Register](docs/screenshots/register.png) | ![Booking dialog](docs/screenshots/booking-dialog.png) |
 
-| Admin: events | Admin: duplicate code rejected |
-| --- | --- |
-| ![Admin](docs/screenshots/09-admin-events.png) | ![Duplicate](docs/screenshots/10-admin-duplicate-code.png) |
+| My bookings | Analytics | Login with fields redacted |
+| --- | --- | --- |
+| ![My bookings](docs/screenshots/my-bookings.png) | ![Analytics](docs/screenshots/analytics.png) | ![Login form with fields redacted](docs/screenshots/login-prefilled-redacted.png) |
 
-More in [`docs/screenshots`](docs/screenshots). Screenshots were captured in a sandbox that could not load Google Fonts, so they show system fallback fonts; the app loads Bricolage Grotesque and Instrument Sans in a normal browser.
+The redacted login screenshot has its email and password fields cleared before publication.
 
 ## Quick start
 
