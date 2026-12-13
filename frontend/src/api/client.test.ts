@@ -41,6 +41,15 @@ describe('apiRequest', () => {
     expect(fetchMock.mock.calls[0]![0]).toBe('/api/events/search?q=jazz&category=sports');
   });
 
+  it('uses the configured API base URL in production', async () => {
+    vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.com/');
+    fetchMock.mockResolvedValue(json(200, []));
+
+    await apiRequest('/api/events/search', { query: { q: 'jazz' } });
+
+    expect(fetchMock.mock.calls[0]![0]).toBe('https://api.example.com/api/events/search?q=jazz');
+  });
+
   it('returns undefined for 204 responses', async () => {
     fetchMock.mockResolvedValue(new Response(null, { status: 204 }));
     expect(await apiRequest('/api/events/1', { method: 'DELETE' })).toBeUndefined();

@@ -38,6 +38,11 @@ function withQuery(path: string, query?: RequestOptions['query']): string {
   return qs ? `${path}?${qs}` : path;
 }
 
+function withApiBaseUrl(path: string): string {
+  const baseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '');
+  return baseUrl ? `${baseUrl}${path}` : path;
+}
+
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const headers = new Headers();
   if (options.body !== undefined) headers.set('Content-Type', 'application/json');
@@ -46,7 +51,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
 
   let response: Response;
   try {
-    response = await fetch(withQuery(path, options.query), {
+    response = await fetch(withApiBaseUrl(withQuery(path, options.query)), {
       method: options.method ?? 'GET',
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),

@@ -45,6 +45,17 @@ npm start       # starts API on :4000 and web app on :5173
 
 Open http://localhost:5173. Admin login: `admin@example.com` / `admin12345`. Or register a new account to book as a regular user. Run all tests with `npm test`.
 
+## Deployment (Render + Vercel)
+
+The API and frontend deploy separately. The repository includes a Render Blueprint in [`render.yaml`](render.yaml) and Vercel SPA routing in [`frontend/vercel.json`](frontend/vercel.json).
+
+1. Push this repository to GitHub and import it in Render using **New → Blueprint**. Review the service before applying it. The API uses a Starter instance and a 1 GB persistent disk so SQLite bookings are retained across restarts; these Render resources may incur charges.
+2. In Render, set `CORS_ORIGIN` to the exact Vercel site origin (for example, `https://your-project.vercel.app`, with no trailing slash). Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` to the credentials you want for the initial administrator.
+3. Import the same GitHub repository in Vercel and set the project **Root Directory** to `frontend`. Add `VITE_API_BASE_URL` as an environment variable with the Render API origin (for example, `https://event-ticket-booking-api.onrender.com`, with no trailing slash), then deploy.
+4. After Vercel assigns the production domain, confirm that Render's `CORS_ORIGIN` matches it exactly and redeploy the API if you changed the value.
+
+The Render Blueprint generates `JWT_SECRET` automatically and stores the SQLite database on the persistent disk. Do not use the demo admin password for a public deployment.
+
 ## Run it locally (step by step)
 
 Requires Node 22+.
