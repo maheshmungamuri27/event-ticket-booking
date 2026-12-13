@@ -74,3 +74,11 @@ export function seedDemoEvents({ eventService, clock, db }: Pick<Container, 'eve
     }
   }
 }
+
+/** Seeds demo events on startup only when the catalogue is empty. */
+export function seedDemoEventsIfEmpty(context: Pick<Container, 'eventService' | 'clock' | 'db'>): boolean {
+  if (context.db.prepare('SELECT 1 FROM events LIMIT 1').get()) return false;
+
+  seedDemoEvents(context);
+  return true;
+}

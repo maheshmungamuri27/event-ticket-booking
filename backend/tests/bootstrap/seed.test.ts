@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ensureAdmin, seedDemoEvents } from '../../src/bootstrap.js';
+import { ensureAdmin, seedDemoEvents, seedDemoEventsIfEmpty } from '../../src/bootstrap.js';
 import { createTestContext, type TestContext } from '../helpers/context.js';
 
 describe('bootstrap', () => {
@@ -37,6 +37,25 @@ describe('bootstrap', () => {
       const first = ctx.eventService.listUpcoming().length;
       seedDemoEvents(ctx);
       expect(ctx.eventService.listUpcoming().length).toBe(first);
+    });
+  });
+
+  describe('seedDemoEventsIfEmpty', () => {
+    it('populates a fresh catalogue and skips it on subsequent starts', () => {
+      expect(seedDemoEventsIfEmpty(ctx)).toBe(true);
+      const initialCount = ctx.eventService.listUpcoming().length;
+      expect(initialCount).toBeGreaterThanOrEqual(6);
+
+      expect(seedDemoEventsIfEmpty(ctx)).toBe(false);
+      expect(ctx.eventService.listUpcoming()).toHaveLength(initialCount);
+    });
+
+    it('leaves a populated catalogue unchanged', () => {
+      seedDemoEvents(ctx);
+      const events = ctx.eventService.listUpcoming();
+
+      expect(seedDemoEventsIfEmpty(ctx)).toBe(false);
+      expect(ctx.eventService.listUpcoming()).toEqual(events);
     });
   });
 });

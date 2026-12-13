@@ -54,6 +54,8 @@ The API and frontend deploy separately. The repository includes a Render Bluepri
 3. Import the same GitHub repository in Vercel and set the project **Root Directory** to `frontend`. Add `VITE_API_BASE_URL` as an environment variable with the Render API origin (for example, `https://event-ticket-booking-api.onrender.com`, with no trailing slash), then deploy.
 4. After Vercel assigns the production domain, confirm that Render's `CORS_ORIGIN` matches it exactly and redeploy the API if you changed the value.
 
+On API startup, demo events are added only when the events catalogue is empty, so a fresh deployment has events to display without reseeding a populated database.
+
 The Render Blueprint generates `JWT_SECRET` automatically. Render Free has an ephemeral filesystem and no persistent disk, so accounts, events, and bookings stored in SQLite can be lost when the service restarts, spins down, or redeploys. This is suitable only when that data-loss risk is acceptable. Do not use the demo admin password for a public deployment.
 
 ## Run it locally (step by step)
