@@ -22,21 +22,21 @@ Users register and log in, browse and search upcoming events, book a chosen numb
 
 ## Screenshots
 
-| Events overview | Workshop filter | Event list |
+| 1. Login | 2. Login form (redacted) | 3. Registration |
+| --- | --- | --- |
+| ![Login](docs/screenshots/login.png) | ![Login form with fields redacted](docs/screenshots/login-prefilled-redacted.png) | ![Register](docs/screenshots/register.png) |
+
+| 4. Events overview | 5. Workshop filter | 6. Event list continuation |
 | --- | --- | --- |
 | ![Events overview](docs/screenshots/events-overview.png) | ![Workshop filter](docs/screenshots/workshop-filter.png) | ![Event list continuation](docs/screenshots/events-list-continuation.png) |
 
-| Login | Registration | Booking dialog |
+| 7. Booking dialog | 8. My bookings | 9. Cancel booking confirmation |
 | --- | --- | --- |
-| ![Login](docs/screenshots/login.png) | ![Register](docs/screenshots/register.png) | ![Booking dialog](docs/screenshots/booking-dialog.png) |
+| ![Booking dialog](docs/screenshots/booking-dialog.png) | ![My bookings](docs/screenshots/my-bookings.png) | ![Cancel booking confirmation](docs/screenshots/cancel-booking-confirmation.png) |
 
-| My bookings | Analytics | Login with fields redacted |
-| --- | --- | --- |
-| ![My bookings](docs/screenshots/my-bookings.png) | ![Analytics](docs/screenshots/analytics.png) | ![Login form with fields redacted](docs/screenshots/login-prefilled-redacted.png) |
-
-| Cancel booking confirmation | Cancelled booking |
+| 10. Cancelled booking | 11. Analytics |
 | --- | --- |
-| ![Cancel booking confirmation](docs/screenshots/cancel-booking-confirmation.png) | ![Cancelled booking](docs/screenshots/cancelled-booking.png) |
+| ![Cancelled booking](docs/screenshots/cancelled-booking.png) | ![Analytics](docs/screenshots/analytics.png) |
 
 The redacted login screenshot has its email and password fields cleared before publication.
 
