@@ -34,6 +34,10 @@ Users register and log in, browse and search upcoming events, book a chosen numb
 | --- | --- | --- |
 | ![My bookings](docs/screenshots/my-bookings.png) | ![Analytics](docs/screenshots/analytics.png) | ![Login form with fields redacted](docs/screenshots/login-prefilled-redacted.png) |
 
+| Cancel booking confirmation | Cancelled booking |
+| --- | --- |
+| ![Cancel booking confirmation](docs/screenshots/cancel-booking-confirmation.png) | ![Cancelled booking](docs/screenshots/cancelled-booking.png) |
+
 The redacted login screenshot has its email and password fields cleared before publication.
 
 ## Quick start
