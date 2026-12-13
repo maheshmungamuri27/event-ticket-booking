@@ -1,5 +1,7 @@
 # Stubby: Event Ticket Booking System
 
+**Live demo:** [event-ticket-booking-gilt.vercel.app](https://event-ticket-booking-gilt.vercel.app)
+
 A full-stack event ticket booking app built for the Incubyte TDD kata.
 
 ## Problem statement
